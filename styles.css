@@ -7,8 +7,21 @@
   --danger: #ef4444;
 }
 
+body.theme-dark {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e2e8f0;
+  --muted: #9ca3af;
+  --primary: #60a5fa;
+  --danger: #f87171;
+}
+
 * {
   box-sizing: border-box;
+}
+
+body {
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 body {

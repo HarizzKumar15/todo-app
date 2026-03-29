@@ -1,6 +1,33 @@
 const todoInput = document.getElementById("todoInput");
 const addTodoBtn = document.getElementById("addTodoBtn");
+const themeToggleBtn = document.getElementById("themeToggleBtn");
 const todoList = document.getElementById("todoList");
+
+const THEME_KEY = "todo-theme";
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.body.classList.add("theme-dark");
+    themeToggleBtn.textContent = "Light mode";
+  } else {
+    document.body.classList.remove("theme-dark");
+    themeToggleBtn.textContent = "Dark mode";
+  }
+  localStorage.setItem(THEME_KEY, theme);
+}
+
+function getSavedTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === "dark" || saved === "light") {
+    return saved;
+  }
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function toggleTheme() {
+  const newTheme = document.body.classList.contains("theme-dark") ? "light" : "dark";
+  applyTheme(newTheme);
+}
 
 function addTodo() {
   const text = todoInput.value.trim();
@@ -55,3 +82,9 @@ todoInput.addEventListener("keydown", (event) => {
 });
 
 todoList.addEventListener("click", handleTodoListClick);
+
+themeToggleBtn.addEventListener("click", toggleTheme);
+
+window.addEventListener("DOMContentLoaded", () => {
+  applyTheme(getSavedTheme());
+});
